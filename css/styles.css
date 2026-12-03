@@ -10,8 +10,17 @@
 /* Globales */
 html {
     font-size: 62.5%;
-    box-sizing: border-box;  /*Hack para BoxModel*/   
+    box-sizing: border-box;  /*Hack para BoxModel*/ 
+    scroll-snap-type: y mandatory;  /**tipo de scroll**/
 }
+/**Scroll Snap**/
+.servicios, 
+.navegacion-principal,
+.formulario {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
 *, *:before, *:after {
 box-sizing: inherit;
 }
@@ -150,6 +159,8 @@ background-color: var(--secundario);
     align-items: flex-end;
 }
 
+
+
 /**servicios**/
 @media (min-width: 768px){
 .servicios{
@@ -198,8 +209,18 @@ border-radius: 1rem;
     margin-bottom: 2rem;
     color: var(--primario);
 }
-.contenedor-campos {
-
+@media (min-width: 768px) {
+    .contenedor-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    column-gap: 1rem;
+    }
+    
+    .campo:nth-child(3), 
+    .campo:nth-child(4){ /**nth-child sirve como selector, en este caso esta seleccion al tercer elemento que tiene .campo como clase unicamente**/
+    grid-column: 1 / 3;
+    }
 }
 .campo{
 margin-bottom: 1rem; 
@@ -210,9 +231,17 @@ margin-bottom: 1rem;
     margin-bottom: .5rem;
     display: block;
 }
+.campo textarea {
+    height: 20rem;
+}
 .input-text {
     width: 100%;
     border: none;
     padding: 1.5rem;
     border-radius: .5rem;
+}
+
+/**footer**/
+.footer{
+    text-align: center;
 }
