@@ -157,7 +157,13 @@ background-color: var(--secundario);
 .contenido-hero .ubicacion{
     display: flex;
     align-items: flex-end;
+    gap: .5rem;
+    margin: 1.5rem 0 0;
 }
+.contenido-hero .ubicacion p{
+    margin: 0;
+}
+
 
 
 
